@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="164" viewBox="0 0 380 164" role="img" aria-labelledby="title">
-<title id="title">hono-problem-details: RFC 9457 problem+json error responses. 30 GitHub stars, 104961 npm downloads in the last 30 days, TypeScript, MIT license</title>
+<title id="title">hono-problem-details: RFC 9457 problem+json error responses. 30 GitHub stars, 104811 npm downloads in the last 30 days, TypeScript, MIT license</title>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #E6ECF2; }
   .name { font-size: 16px; font-weight: 700; fill: #6FA0F2; }
@@ -21,8 +21,8 @@
 <g transform="translate(322 21)"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" class="star"/></g>
 <text x="360" y="34" text-anchor="end" class="stars">30</text>
 <text x="20" y="56" class="description">RFC 9457 problem+json error responses</text>
-<path d="M20.0 110.0 L31.7 110.2 L43.4 111.6 L55.2 113.8 L66.9 112.4 L78.6 110.1 L90.3 106.3 L102.1 100.6 L113.8 104.3 L125.5 105.1 L137.2 109.4 L149.0 110.2 L160.7 110.6 L172.4 111.6 L184.1 93.7 L195.9 74.0 L207.6 95.4 L219.3 113.7 L231.0 113.1 L242.8 96.7 L254.5 79.7 L266.2 98.8 L277.9 101.8 L289.7 90.1 L301.4 110.1 L313.1 107.9 L324.8 108.0 L336.6 107.7 L348.3 109.1 L360.0 110.6 L360 116 L20 116 Z" class="area"/>
-<path d="M20.0 110.0 L31.7 110.2 L43.4 111.6 L55.2 113.8 L66.9 112.4 L78.6 110.1 L90.3 106.3 L102.1 100.6 L113.8 104.3 L125.5 105.1 L137.2 109.4 L149.0 110.2 L160.7 110.6 L172.4 111.6 L184.1 93.7 L195.9 74.0 L207.6 95.4 L219.3 113.7 L231.0 113.1 L242.8 96.7 L254.5 79.7 L266.2 98.8 L277.9 101.8 L289.7 90.1 L301.4 110.1 L313.1 107.9 L324.8 108.0 L336.6 107.7 L348.3 109.1 L360.0 110.6" class="line" pathLength="1"/>
+<path d="M20.0 110.2 L31.7 111.6 L43.4 113.8 L55.2 112.4 L66.9 110.1 L78.6 106.3 L90.3 100.6 L102.1 104.3 L113.8 105.1 L125.5 109.4 L137.2 110.2 L149.0 110.6 L160.7 111.6 L172.4 93.7 L184.1 74.0 L195.9 95.4 L207.6 113.7 L219.3 113.1 L231.0 96.7 L242.8 79.7 L254.5 98.8 L266.2 101.8 L277.9 90.1 L289.7 110.1 L301.4 107.9 L313.1 108.0 L324.8 107.7 L336.6 109.1 L348.3 110.6 L360.0 110.4 L360 116 L20 116 Z" class="area"/>
+<path d="M20.0 110.2 L31.7 111.6 L43.4 113.8 L55.2 112.4 L66.9 110.1 L78.6 106.3 L90.3 100.6 L102.1 104.3 L113.8 105.1 L125.5 109.4 L137.2 110.2 L149.0 110.6 L160.7 111.6 L172.4 93.7 L184.1 74.0 L195.9 95.4 L207.6 113.7 L219.3 113.1 L231.0 96.7 L242.8 79.7 L254.5 98.8 L266.2 101.8 L277.9 90.1 L289.7 110.1 L301.4 107.9 L313.1 108.0 L324.8 107.7 L336.6 109.1 L348.3 110.6 L360.0 110.4" class="line" pathLength="1"/>
 <line x1="20" y1="116" x2="360" y2="116" class="rule"/>
 <circle cx="25" cy="140" r="5" fill="#3178C6"/>
 <text x="36" y="144" class="meta">TypeScript</text>
