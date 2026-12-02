@@ -11,6 +11,20 @@ export type PackageConfig = { name: string; description: string };
 
 export type RepoMeta = { stars: number; language: string | null; license: string | null };
 
+export type ApiBaseUrls = { npm: string; github: string };
+
+export const DEFAULT_API_BASE_URLS: ApiBaseUrls = {
+  npm: 'https://api.npmjs.org',
+  github: 'https://api.github.com',
+};
+
+const trimTrailingSlash = (url: string): string => url.replace(/\/+$/, '');
+
+export const resolveApiBaseUrls = (env: Record<string, string | undefined>): ApiBaseUrls => ({
+  npm: trimTrailingSlash(env.NPM_API_BASE_URL || DEFAULT_API_BASE_URLS.npm),
+  github: trimTrailingSlash(env.GITHUB_API_BASE_URL || DEFAULT_API_BASE_URLS.github),
+});
+
 type DownloadEntry = { day: string; downloads: number };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -60,8 +74,9 @@ export function loadPackages(json: unknown): PackageConfig[] {
 export async function fetchDownloads(
   name: string,
   fetchImpl: FetchImpl = fetch,
+  baseUrl: string = DEFAULT_API_BASE_URLS.npm,
 ): Promise<number[]> {
-  const response = await fetchImpl(`https://api.npmjs.org/downloads/range/last-month/${name}`);
+  const response = await fetchImpl(`${baseUrl}/downloads/range/last-month/${name}`);
   if (!response.ok) throw new Error(`npm downloads for ${name}: HTTP ${response.status}`);
   const body = await readJson(response, `npm downloads for ${name}`);
   const entries: unknown = isRecord(body) ? body.downloads : undefined;
@@ -81,10 +96,11 @@ export async function fetchRepoMeta(
   repo: string,
   token: string | undefined,
   fetchImpl: FetchImpl = fetch,
+  baseUrl: string = DEFAULT_API_BASE_URLS.github,
 ): Promise<RepoMeta> {
   const headers: Record<string, string> = { Accept: 'application/vnd.github+json' };
   if (token) headers.Authorization = `Bearer ${token}`;
-  const response = await fetchImpl(`https://api.github.com/repos/paveg/${repo}`, { headers });
+  const response = await fetchImpl(`${baseUrl}/repos/paveg/${repo}`, { headers });
   if (!response.ok) throw new Error(`GitHub repo paveg/${repo}: HTTP ${response.status}`);
   const body = await readJson(response, `GitHub repo paveg/${repo}`);
   const repoBody: Record<string, unknown> = isRecord(body) ? body : {};
