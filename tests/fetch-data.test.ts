@@ -1,7 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { loadPackages, fetchDownloads, fetchRepoMeta } from '../scripts/lib/fetch-data.ts';
+import {
+  loadPackages,
+  fetchDownloads,
+  fetchRepoMeta,
+  resolveApiBaseUrls,
+  DEFAULT_API_BASE_URLS,
+} from '../scripts/lib/fetch-data.ts';
 import type { FetchImpl } from '../scripts/lib/fetch-data.ts';
 
 type Call = { url: string; init: RequestInit | undefined };
@@ -311,5 +317,16 @@ test('fetchRepoMeta accepts 40 characters and rejects 41 for language and licens
   await assert.rejects(
     fetchRepoMeta('hono-dpop', 't', longLicense.impl),
     /GitHub repo paveg\/hono-dpop: license too long/,
+  );
+});
+
+test('resolveApiBaseUrls defaults to the real APIs and accepts twin overrides', () => {
+  assert.deepEqual(resolveApiBaseUrls({}), DEFAULT_API_BASE_URLS);
+  assert.deepEqual(
+    resolveApiBaseUrls({
+      NPM_API_BASE_URL: 'http://127.0.0.1:1/npm/',
+      GITHUB_API_BASE_URL: 'http://127.0.0.1:1/github',
+    }),
+    { npm: 'http://127.0.0.1:1/npm', github: 'http://127.0.0.1:1/github' },
   );
 });
