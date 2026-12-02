@@ -1,5 +1,6 @@
 // Headless e2e: run the real `scripts/generate.ts` CLI as a child process against the
-// digital twin, and assert only what a user can observe (exit code, stderr, files on disk).
+// digital twin, and assert what a user can observe (exit code, stderr, files on disk).
+// The one exception is where the token is sent, which only the twin's request log can show.
 import { afterEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
@@ -47,7 +48,13 @@ const createRoot = async (packages = PACKAGES) => {
   return rootDir;
 };
 
-type RunResult = { code: number; stdout: string; stderr: string };
+// code is null when the process was killed by a signal, so it never passes for an exit code.
+type RunResult = {
+  code: number | null;
+  signal: NodeJS.Signals | null;
+  stdout: string;
+  stderr: string;
+};
 
 // The environment is built from scratch so a real GITHUB_TOKEN never leaks into a test run
 // and the CLI can only reach the twin.
@@ -60,7 +67,8 @@ const runGenerate = (rootDir: string, twin: Twin, token: string | null = TOKEN) 
     };
     if (token !== null) env.GITHUB_TOKEN = token;
     execFile(process.execPath, [GENERATE], { cwd: rootDir, env }, (error, stdout, stderr) => {
-      resolve({ code: error ? Number(error.code ?? 1) : 0, stdout, stderr });
+      const code = error ? (typeof error.code === 'number' ? error.code : null) : 0;
+      resolve({ code, signal: error?.signal ?? null, stdout, stderr });
     });
   });
 
@@ -173,11 +181,14 @@ test('without a token the run fails once GitHub rate-limits it', async () => {
 
   assert.equal(result.code, 1);
   assert.match(result.stderr, /HTTP 403/);
-  assert.ok(twin.requests.some((request) => request.status === 403));
 });
 
 test('a package missing from npm fails the run with its name', async () => {
-  const twin = await twinWith();
+  // The repo exists on GitHub, so only npm can produce the 404.
+  const twin = await twinWith({
+    ...SEED,
+    github: { ...SEED.github, 'paveg/hono-unpublished': { stars: 0 } },
+  });
   const rootDir = await createRoot([
     ...PACKAGES,
     { name: 'hono-unpublished', description: 'not on npm yet' },
@@ -186,7 +197,7 @@ test('a package missing from npm fails the run with its name', async () => {
   const result = await runGenerate(rootDir, twin);
 
   assert.equal(result.code, 1);
-  assert.match(result.stderr, /hono-unpublished: HTTP 404/);
+  assert.match(result.stderr, /npm downloads for hono-unpublished: HTTP 404/);
 });
 
 test('a repo without a detected language or a recognised license still renders', async () => {

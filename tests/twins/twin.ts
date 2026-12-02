@@ -8,7 +8,8 @@
 //
 // The twin is seeded with the state a test needs and is stateful: starring a repo through
 // the GitHub routes changes the stargazers_count that later GET requests return.
-// It never reads the wall clock or Math.random, so every run returns the same bytes.
+// It never reads the wall clock or Math.random (responses carry no Date header), so every
+// run returns the same bytes.
 import { createServer } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -47,12 +48,13 @@ export type Fault = {
   /** Raw response body. Defaults to a JSON error shaped like the real service's. */
   body?: string;
   delayMs?: number;
-  /** How many matching requests the fault applies to. Defaults to every request. */
+  /** How many matching requests the fault applies to. Defaults to every request; 0 means none. */
   times?: number;
 };
 
 export type RecordedRequest = {
-  service: Service;
+  /** null when the path has neither the /npm nor the /github prefix. */
+  service: Service | null;
   method: string;
   path: string;
   authorization: string | undefined;
@@ -163,25 +165,32 @@ export const startTwin = async (seed: TwinSeed = {}) => {
   const faults: Fault[] = [];
   const requests: RecordedRequest[] = [];
 
-  const takeFault = (service: Service, path: string): Fault | undefined => {
-    const index = faults.findIndex(
-      (fault) =>
-        fault.service === service &&
-        (typeof fault.path === 'string' ? fault.path === path : fault.path.test(path)),
-    );
-    const fault = faults[index];
-    if (!fault) return undefined;
-    if (fault.times !== undefined) {
-      fault.times -= 1;
-      if (fault.times <= 0) faults.splice(index, 1);
-    }
-    return fault;
+  // Every matching fault applies: the longest delay wins, then the first fault with a status.
+  const takeFaults = (service: Service, path: string): { delayMs: number; fault?: Fault } => {
+    const matching = faults.filter((fault) => {
+      if (fault.service !== service || (fault.times !== undefined && fault.times <= 0))
+        return false;
+      if (typeof fault.path === 'string') return fault.path === path;
+      // A global or sticky RegExp keeps lastIndex between test() calls.
+      fault.path.lastIndex = 0;
+      return fault.path.test(path);
+    });
+    for (const fault of matching) if (fault.times !== undefined) fault.times -= 1;
+    return {
+      delayMs: Math.max(0, ...matching.map((fault) => fault.delayMs ?? 0)),
+      fault: matching.find((fault) => fault.status !== undefined),
+    };
   };
 
   const handleNpm = (req: IncomingMessage, res: ServerResponse, path: string): number => {
     const match = /^\/downloads\/range\/last-month\/(.+)$/.exec(path);
     if (req.method !== 'GET' || !match?.[1]) return sendJson(res, 404, { error: 'Not found' });
-    const name = decodeURIComponent(match[1]);
+    let name: string;
+    try {
+      name = decodeURIComponent(match[1]);
+    } catch {
+      return sendJson(res, 400, { error: 'Invalid package name' });
+    }
     const counts = npm.get(name);
     if (!counts) return sendJson(res, 404, { error: `package ${name} not found` });
     return sendJson(res, 200, {
@@ -243,34 +252,39 @@ export const startTwin = async (seed: TwinSeed = {}) => {
   };
 
   const server = createServer((req, res) => {
+    // Node adds a wall-clock Date header by default, which would make responses differ per run.
+    res.sendDate = false;
     const url = new URL(req.url ?? '/', 'http://twin');
-    const [, service, ...rest] = url.pathname.split('/');
-    const path = `/${rest.join('/')}`;
-    if (service !== 'npm' && service !== 'github') {
-      sendJson(res, 404, { error: `twin: unknown service ${service}` });
+    const [, prefix, ...rest] = url.pathname.split('/');
+    const service = prefix === 'npm' || prefix === 'github' ? prefix : null;
+    const path = service ? `/${rest.join('/')}` : url.pathname;
+    // Logged on arrival, so the log keeps arrival order even when a fault delays the answer.
+    const recorded: RecordedRequest = {
+      service,
+      method: req.method ?? 'GET',
+      path,
+      authorization: req.headers.authorization,
+      status: 0,
+    };
+    requests.push(recorded);
+    if (!service) {
+      recorded.status = sendJson(res, 404, { error: `twin: unknown service ${prefix}` });
       return;
     }
-    const record = (status: number) =>
-      requests.push({
-        service,
-        method: req.method ?? 'GET',
-        path,
-        authorization: req.headers.authorization,
-        status,
-      });
 
     // Drain the body so keep-alive connections stay usable; no route reads it.
     req.resume();
     req.on('end', async () => {
-      const fault = takeFault(service, path);
-      if (fault?.delayMs) await sleep(fault.delayMs);
+      const { delayMs, fault } = takeFaults(service, path);
+      if (delayMs) await sleep(delayMs);
       if (fault?.status) {
         res.writeHead(fault.status, { 'content-type': 'application/json' });
         res.end(fault.body ?? defaultFaultBody(service, fault.status));
-        record(fault.status);
+        recorded.status = fault.status;
         return;
       }
-      record(service === 'npm' ? handleNpm(req, res, path) : handleGithub(req, res, path));
+      recorded.status =
+        service === 'npm' ? handleNpm(req, res, path) : handleGithub(req, res, path);
     });
   });
 
@@ -281,7 +295,7 @@ export const startTwin = async (seed: TwinSeed = {}) => {
   return {
     url,
     baseUrls: { npm: `${url}/npm`, github: `${url}/github` },
-    /** Every request the twin answered, in arrival order. */
+    /** Every request the twin received, in arrival order. status is 0 until it is answered. */
     requests,
     /** Make matching requests fail or stall until `times` runs out. */
     injectFault: (fault: Fault) => {
