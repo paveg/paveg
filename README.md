@@ -8,9 +8,15 @@ I write small, well-tested libraries for [Hono](https://hono.dev) and [Playwrigh
 Author of **[hono-problem-details](https://github.com/paveg/hono-problem-details)**, RFC 9457 errors for Hono:<br>
 [![npm downloads](https://img.shields.io/npm/dm/hono-problem-details?label=npm%20downloads&color=0b7285)](https://www.npmjs.com/package/hono-problem-details) [![GitHub stars](https://img.shields.io/github/stars/paveg/hono-problem-details?style=flat&color=0b7285)](https://github.com/paveg/hono-problem-details/stargazers)
 
-[Portfolio](https://www.funailog.com/en/portfolio/) · [npm](https://www.npmjs.com/~paveg) · [Hono middleware](#hono-middleware) · [Other projects](#other-projects)
+[Portfolio](https://www.funailog.com/en/portfolio/) · [npm](https://www.npmjs.com/~paveg) · [Tuck](#tuck) · [Hono middleware](#hono-middleware) · [Other projects](#other-projects)
 
 </div>
+
+## Tuck
+
+**[Tuck](https://gettuck.app)** is a read-it-later app I build and run on my own: save an article, and it gives you clean text and a short summary.
+The web app has extensions for [Chrome](https://chromewebstore.google.com/detail/akfapdhaonebdjacjolcnhjbjcjmknjg), [Firefox](https://addons.mozilla.org/firefox/addon/tuck/) and [Safari](https://apps.apple.com/jp/app/tuck/id6757695682?l=en-US&mt=12), works in English and Japanese, and has a free plan.
+It runs on Cloudflare Workers with Hono, D1, Queues and Vectorize, and has shipped 1.0 through 1.33 since January 2026.
 
 ## Hono middleware
 
