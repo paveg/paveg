@@ -3,6 +3,5 @@
   { "name": "hono-idempotency", "description": "Stripe-style Idempotency-Key middleware" },
   { "name": "hono-webhook-verify", "description": "Webhook signature verification" },
   { "name": "hono-cf-access", "description": "Country / ASN blocking and maintenance mode" },
-  { "name": "hono-dpop", "description": "DPoP (RFC 9449) proof-of-possession" },
-  { "name": "blueprism", "description": "Thin page-object DSL for Playwright" }
+  { "name": "hono-dpop", "description": "DPoP (RFC 9449) proof-of-possession" }
 ]

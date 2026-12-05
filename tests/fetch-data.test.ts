@@ -41,10 +41,9 @@ test('loadPackages reads config/packages.json', async () => {
     await readFile(new URL('../config/packages.json', import.meta.url), 'utf8'),
   );
   const packages = loadPackages(json);
-  assert.equal(packages.length, 6);
+  assert.equal(packages.length, 5);
   assert.equal(packages[0]?.name, 'hono-problem-details');
   assert.equal(packages[4]?.name, 'hono-dpop');
-  assert.equal(packages[5]?.name, 'blueprism');
 });
 
 test('fetchDownloads requests the npm range API for the last month', async () => {
