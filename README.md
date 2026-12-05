@@ -14,7 +14,7 @@ Author of **[hono-problem-details](https://github.com/paveg/hono-problem-details
 
 ## Tuck
 
-**[Tuck](https://gettuck.app)** is a read-it-later app I build and run on my own: save an article, and it gives you clean text and a short summary.
+**[Tuck](https://gettuck.app)** is a read-it-later app I build and run: save an article, and it gives you clean text and a short summary.
 The web app has extensions for [Chrome](https://chromewebstore.google.com/detail/akfapdhaonebdjacjolcnhjbjcjmknjg), [Firefox](https://addons.mozilla.org/firefox/addon/tuck/) and [Safari](https://apps.apple.com/jp/app/tuck/id6757695682?l=en-US&mt=12), works in English and Japanese, and has a free plan.
 It runs on Cloudflare Workers with Hono, D1, Queues and Vectorize, and has shipped 1.0 through 1.33 since January 2026.
 
