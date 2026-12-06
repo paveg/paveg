@@ -2,6 +2,11 @@
 
 # Ryota Ikezawa
 
+[![GitHub followers](https://img.shields.io/github/followers/paveg?label=Follow%20%40paveg&logo=github&color=24292f)](https://github.com/paveg)
+[![X](https://img.shields.io/badge/Follow-%40paveg__-000000?logo=x&logoColor=white)](https://x.com/paveg_)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-xpav-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/xpav/)
+[![Blog](https://img.shields.io/badge/Blog-funailog.com-0b7285)](https://www.funailog.com)
+
 **SRE Tech Lead at [freee](https://github.com/freee), in Japan.**<br>
 I write small, well-tested libraries for [Hono](https://hono.dev) and [Playwright](https://playwright.dev), and tools for my own shell.
 
@@ -17,7 +22,7 @@ Author of **[hono-problem-details](https://github.com/paveg/hono-problem-details
 - SRE tech lead on the Developer Experience team at [freee K.K.](https://github.com/freee), working on the internal platform: Kubernetes (EKS), Istio, Karpenter and CI/CD.
 - At freee since 2015, as software engineer, tech lead, engineering manager and architect. Details are in my [portfolio](https://www.funailog.com/en/portfolio/).
 - I mostly write Go, TypeScript and Ruby.
-- Blog: [funailog.com](https://www.funailog.com) · X: [@paveg_](https://x.com/paveg_)
+- Blog: [funailog.com](https://www.funailog.com) · X: [@paveg_](https://x.com/paveg_) · LinkedIn: [xpav](https://www.linkedin.com/in/xpav/)
 
 ## Tuck
 
