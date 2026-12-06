@@ -26,11 +26,12 @@ Cards show stars and npm downloads over the last 30 days, updated daily.
 <a href="https://github.com/paveg/hono-problem-details"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss/hono-problem-details-dark.svg"><img alt="hono-problem-details: RFC 9457 problem+json error responses" src="assets/oss/hono-problem-details-light.svg" width="380"></picture></a>
 <a href="https://github.com/paveg/hono-idempotency"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss/hono-idempotency-dark.svg"><img alt="hono-idempotency: Stripe-style Idempotency-Key middleware" src="assets/oss/hono-idempotency-light.svg" width="380"></picture></a>
 <a href="https://github.com/paveg/hono-webhook-verify"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss/hono-webhook-verify-dark.svg"><img alt="hono-webhook-verify: Webhook signature verification" src="assets/oss/hono-webhook-verify-light.svg" width="380"></picture></a>
+<a href="https://github.com/paveg/hono-cf-access"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss/hono-cf-access-dark.svg"><img alt="hono-cf-access: Country / ASN blocking and maintenance mode" src="assets/oss/hono-cf-access-light.svg" width="380"></picture></a>
 </p>
 
-Also: [hono-cf-access](https://github.com/paveg/hono-cf-access) (country and ASN blocking, maintenance mode) and [hono-dpop](https://github.com/paveg/hono-dpop) ([RFC 9449](https://www.rfc-editor.org/rfc/rfc9449.html) DPoP proofs).
+Also: [hono-dpop](https://github.com/paveg/hono-dpop) ([RFC 9449](https://www.rfc-editor.org/rfc/rfc9449.html) DPoP proofs).
 
-These three, hono-cf-access and blueprism run [Stryker](https://stryker-mutator.io) mutation testing in CI and fail below a 95% score.
+All four and blueprism run [Stryker](https://stryker-mutator.io) mutation testing in CI and fail below a 95% score.
 
 ## Other projects
 
