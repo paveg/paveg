@@ -41,9 +41,9 @@ Cards show stars and npm downloads over the last 30 days, updated daily.
 <a href="https://github.com/paveg/hono-cf-access"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss/hono-cf-access-dark.svg"><img alt="hono-cf-access: Country / ASN blocking and maintenance mode" src="assets/oss/hono-cf-access-light.svg" width="380"></picture></a>
 </p>
 
-Also: [hono-dpop](https://github.com/paveg/hono-dpop) ([RFC 9449](https://www.rfc-editor.org/rfc/rfc9449.html) DPoP proofs).
+Also: [hono-dpop](https://github.com/paveg/hono-dpop), [RFC 9449](https://www.rfc-editor.org/rfc/rfc9449.html) DPoP proof verification for resource servers.
 
-All four and blueprism run [Stryker](https://stryker-mutator.io) mutation testing in CI and fail below a 95% score.
+All five run mutation testing in CI with [mutator](https://github.com/mizchi/mutator) and fail below a 95% score; blueprism does the same with [Stryker](https://stryker-mutator.io).
 
 ## Other projects
 
