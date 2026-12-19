@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="380" height="164" viewBox="0 0 380 164" role="img" aria-labelledby="title">
-<title id="title">hono-problem-details: RFC 9457 problem+json error responses. 32 GitHub stars, 88768 npm downloads in the last 30 days, TypeScript, MIT license</title>
+<title id="title">hono-problem-details: RFC 9457 problem+json error responses. 32 GitHub stars, 79422 npm downloads in the last 30 days, TypeScript, MIT license</title>
 <style>
   text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #1C2733; }
   .name { font-size: 16px; font-weight: 700; fill: #2E6BD6; }
@@ -21,11 +21,11 @@
 <g transform="translate(322 21)"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" class="star"/></g>
 <text x="360" y="34" text-anchor="end" class="stars">32</text>
 <text x="20" y="56" class="description">RFC 9457 problem+json error responses</text>
-<path d="M20.0 74.0 L31.7 96.1 L43.4 99.6 L55.2 86.0 L66.9 109.2 L78.6 106.6 L90.3 106.7 L102.1 106.4 L113.8 108.0 L125.5 109.8 L137.2 109.6 L149.0 110.0 L160.7 107.6 L172.4 106.2 L184.1 106.7 L195.9 102.8 L207.6 106.7 L219.3 112.0 L231.0 105.6 L242.8 109.1 L254.5 104.5 L266.2 107.1 L277.9 106.8 L289.7 107.3 L301.4 112.3 L313.1 109.6 L324.8 106.0 L336.6 106.2 L348.3 100.9 L360.0 104.3 L360 116 L20 116 Z" class="area"/>
-<path d="M20.0 74.0 L31.7 96.1 L43.4 99.6 L55.2 86.0 L66.9 109.2 L78.6 106.6 L90.3 106.7 L102.1 106.4 L113.8 108.0 L125.5 109.8 L137.2 109.6 L149.0 110.0 L160.7 107.6 L172.4 106.2 L184.1 106.7 L195.9 102.8 L207.6 106.7 L219.3 112.0 L231.0 105.6 L242.8 109.1 L254.5 104.5 L266.2 107.1 L277.9 106.8 L289.7 107.3 L301.4 112.3 L313.1 109.6 L324.8 106.0 L336.6 106.2 L348.3 100.9 L360.0 104.3" class="line" pathLength="1"/>
+<path d="M20.0 88.1 L31.7 93.0 L43.4 74.0 L55.2 106.4 L66.9 102.8 L78.6 103.0 L90.3 102.5 L102.1 104.8 L113.8 107.3 L125.5 107.0 L137.2 107.5 L149.0 104.2 L160.7 102.3 L172.4 103.0 L184.1 97.5 L195.9 102.9 L207.6 110.4 L219.3 101.4 L231.0 106.3 L242.8 99.9 L254.5 103.5 L266.2 103.2 L277.9 103.8 L289.7 110.8 L301.4 107.1 L313.1 102.0 L324.8 102.3 L336.6 94.9 L348.3 99.6 L360.0 106.7 L360 116 L20 116 Z" class="area"/>
+<path d="M20.0 88.1 L31.7 93.0 L43.4 74.0 L55.2 106.4 L66.9 102.8 L78.6 103.0 L90.3 102.5 L102.1 104.8 L113.8 107.3 L125.5 107.0 L137.2 107.5 L149.0 104.2 L160.7 102.3 L172.4 103.0 L184.1 97.5 L195.9 102.9 L207.6 110.4 L219.3 101.4 L231.0 106.3 L242.8 99.9 L254.5 103.5 L266.2 103.2 L277.9 103.8 L289.7 110.8 L301.4 107.1 L313.1 102.0 L324.8 102.3 L336.6 94.9 L348.3 99.6 L360.0 106.7" class="line" pathLength="1"/>
 <line x1="20" y1="116" x2="360" y2="116" class="rule"/>
 <circle cx="25" cy="140" r="5" fill="#3178C6"/>
 <text x="36" y="144" class="meta">TypeScript</text>
 <text x="122" y="144" class="meta">MIT</text>
-<text x="360" y="144" text-anchor="end" class="meta"><tspan class="value">89k</tspan> downloads / 30 days</text>
+<text x="360" y="144" text-anchor="end" class="meta"><tspan class="value">79k</tspan> downloads / 30 days</text>
 </svg>
